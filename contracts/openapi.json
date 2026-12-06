@@ -467,7 +467,7 @@
           "consents": { "type": "array", "items": { "$ref": "#/components/schemas/ConsentReceipt" } },
           "calendar": { "type": "object", "additionalProperties": false, "required": ["linked", "account"], "properties": { "linked": { "type": "boolean" }, "account": { "type": ["string", "null"] } } },
           "sites": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "name"], "properties": { "id": { "type": "string" }, "name": { "type": "string" } } } },
-          "modules": { "type": "object", "additionalProperties": false, "required": ["calendar", "home", "robot", "lele", "messaging", "social", "trackers", "inbox", "sync", "home_hub", "measurements", "sim"], "properties": { "calendar": { "type": "boolean" }, "home": { "type": "boolean" }, "robot": { "type": "boolean" }, "lele": { "type": "boolean" }, "messaging": { "type": "boolean" }, "social": { "type": "boolean" }, "trackers": { "type": "boolean" }, "inbox": { "type": "boolean" }, "sync": { "type": "boolean" }, "home_hub": { "type": "boolean" }, "measurements": { "type": "boolean" }, "sim": { "type": "boolean" } } },
+          "modules": { "type": "object", "additionalProperties": false, "required": ["calendar", "home", "robot", "lele", "messaging", "social", "trackers", "inbox", "sync", "home_hub", "measurements", "sim", "telemetry"], "properties": { "calendar": { "type": "boolean" }, "home": { "type": "boolean" }, "robot": { "type": "boolean" }, "lele": { "type": "boolean" }, "messaging": { "type": "boolean" }, "social": { "type": "boolean" }, "trackers": { "type": "boolean" }, "inbox": { "type": "boolean" }, "sync": { "type": "boolean" }, "home_hub": { "type": "boolean" }, "measurements": { "type": "boolean" }, "sim": { "type": "boolean" }, "telemetry": { "type": "boolean" } } },
           "dispatch_open": { "type": "boolean" }
         }
       },
@@ -505,7 +505,7 @@
       },
       "FlagUpdate": {
         "type": "object", "additionalProperties": false, "required": ["module", "enabled", "reason"],
-        "properties": { "module": { "enum": ["calendar", "home", "robot", "lele", "messaging", "social", "trackers", "inbox", "sync", "home_hub", "measurements", "sim"] }, "site": { "type": "string", "pattern": "^site_[a-z0-9_]{1,40}$" }, "enabled": { "type": "boolean" }, "reason": { "type": "string", "minLength": 3, "maxLength": 300 } }
+        "properties": { "module": { "enum": ["calendar", "home", "robot", "lele", "messaging", "social", "trackers", "inbox", "sync", "home_hub", "measurements", "sim", "telemetry"] }, "site": { "type": "string", "pattern": "^site_[a-z0-9_]{1,40}$" }, "enabled": { "type": "boolean" }, "reason": { "type": "string", "minLength": 3, "maxLength": 300 } }
       },
       "Flags": {
         "type": "object", "additionalProperties": false, "required": ["modules", "sites", "dispatch"],
