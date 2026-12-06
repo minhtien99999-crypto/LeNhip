@@ -1,0 +1,5 @@
+*.xcodeproj/
+LeNhipCore/.build/
+LeNhipCore/.swiftpm/
+DerivedData/
+xcuserdata/

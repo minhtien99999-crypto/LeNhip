@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Nền PA06 Cyan Đêm trước khi Compose vẽ, tránh chớp trắng. -->
+    <style name="Theme.LeNhip" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/pa06_bg</item>
+        <item name="android:statusBarColor">@color/pa06_bg</item>
+        <item name="android:navigationBarColor">@color/pa06_bg</item>
+    </style>
+    <color name="pa06_bg">#FF0A202B</color>
+</resources>

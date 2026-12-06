@@ -61,7 +61,9 @@ sẵn. Năm phong cách Quỹ đạo, Không gian đêm, Nhịp an, Dòng thời
 | `src/adapters/` | Adapter lịch (Microsoft Graph giả lập), gateway site (Home Assistant/Matter giả lập), robot mô phỏng. |
 | `tests/` | Kiểm thử node:test. |
 | `scripts/` | Kiểm hợp đồng, sinh fixture, sinh sổ ghim văn bản đồng ý, kiểm trình duyệt (`e2e*.mjs`). |
-| `docs/` | `RA_SOAT_LENHIP_V2_0.md` (rà soát Đặc tả V2.0: phát hiện từ LNH-F30, quyết định từ LNH-T60, câu hỏi từ LNH-Q16, việc từ LNH-D21, ca X01–X12), `BAN_DICH_V1_0_0.md` (tình trạng 12 bản dịch và các điểm cần người bản ngữ rà soát), `THIET_KE_V1_0_0.md` (thiết kế 1.0.0: phát hiện LNH-F20 trở đi, quyết định LNH-T20 trở đi, câu hỏi LNH-Q08 trở đi, việc LNH-D13 trở đi), `RA_SOAT_LENHIP_V1_1.md` (rà soát SRS V1.1), `source/` (đặc tả V1.1 và V2.0, gói giao diện, gói logo; giữ nguyên byte). |
+| `ios/` | App iOS SwiftUI (bản đầu): Bản tóm tắt buổi sáng, HealthSource trên HealthKit; lõi `LeNhipCore` (LNH-SLEEP-1, JCS) chạy cùng fixture. Xem `docs/APP_DI_DONG.md`. |
+| `android/` | App Android Compose (bản đầu): Bản tóm tắt buổi sáng, HealthSource trên Health Connect; lõi `core/` (LNH-SLEEP-1, JCS) chạy cùng fixture. Xem `docs/APP_DI_DONG.md`. |
+| `docs/` | `APP_DI_DONG.md` (app iOS và Android bản đầu: đã kiểm gì, giả định cần quyết), `RA_SOAT_LENHIP_V2_0.md` (rà soát Đặc tả V2.0: phát hiện từ LNH-F30, quyết định từ LNH-T60, câu hỏi từ LNH-Q16, việc từ LNH-D21, ca X01–X12), `BAN_DICH_V1_0_0.md` (tình trạng 12 bản dịch và các điểm cần người bản ngữ rà soát), `THIET_KE_V1_0_0.md` (thiết kế 1.0.0: phát hiện LNH-F20 trở đi, quyết định LNH-T20 trở đi, câu hỏi LNH-Q08 trở đi, việc LNH-D13 trở đi), `RA_SOAT_LENHIP_V1_1.md` (rà soát SRS V1.1), `source/` (đặc tả V1.1 và V2.0, gói giao diện, gói logo; giữ nguyên byte). |
 
 Các thành phần của `src/server/`:
 
@@ -170,6 +172,6 @@ Danh sách đầy đủ ở `docs/RA_SOAT_LENHIP_V1_1.md` mục 5 (LNH-D01 đế
 - Phụ lục SRS V1.2 cho Tin nhắn, Kết nối và loại máy web; quyết định pháp lý về nhắn tin và mã hóa đầu cuối.
 - Người bản ngữ rà soát 12 bản dịch; CLO duyệt văn bản đồng ý từng ngôn ngữ.
 - Liên kết tài khoản và đăng qua API với nền tảng mạng xã hội (cần đăng ký ứng dụng).
-- App iOS/Android với HealthSource; thỏa thuận với hãng thiết bị theo dõi.
+- App iOS/Android: đã có bản đầu (Bản tóm tắt buổi sáng, HealthSource, LNH-SLEEP-1 qua fixture), chưa biên dịch và chạy trên máy thật (`docs/APP_DI_DONG.md`); thỏa thuận với hãng thiết bị theo dõi.
 - PostgreSQL synchronous replication, kho barrier độc lập, KMS và mTLS, adapter Graph và Matter thật.
 - Hồ sơ pháp lý G0 và chạy T01–T22 trên đích.

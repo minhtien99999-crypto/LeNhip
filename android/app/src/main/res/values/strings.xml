@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chữ giao diện của app Android, tiếng Việt là bản gốc (beta chỉ tiếng Việt, SRS V2.0 §01). Câu lấy từ catalog web
+     web/shared/i18n-vi-brief.js khi có câu tương ứng; câu mới đánh dấu «mới» cần người viết nội dung duyệt. -->
+<resources>
+    <string name="app_name">LeNhịp</string>
+    <string name="brand">LeNhịp</string>
+    <string name="brief_title">Sáng nay của bạn</string>
+    <!-- mới -->
+    <string name="brief_date">Ngày %1$s · múi %2$s</string>
+
+    <string name="brief_sleep">Đêm qua ngủ %1$s</string>
+    <string name="brief_sleep_missing">Chưa có số liệu giấc ngủ cho đêm qua.</string>
+    <string name="brief_steps">Hôm qua đi %1$s bước</string>
+    <string name="brief_steps_missing">Chưa có số liệu bước chân của hôm qua.</string>
+    <string name="brief_unavailable">Nguồn sức khỏe trên thiết bị chưa sẵn sàng.</string>
+
+    <!-- mới: tách theo từng mục vì quyền xin riêng từng mục (SRS V2.0 §03) -->
+    <string name="brief_sleep_off">Giấc ngủ chưa được bật đọc trên thiết bị này.</string>
+    <string name="brief_steps_off">Bước chân chưa được bật đọc trên thiết bị này.</string>
+    <string name="brief_sleep_revoked">Quyền đọc giấc ngủ trên thiết bị này đang tắt.</string>
+    <string name="brief_steps_revoked">Quyền đọc bước chân trên thiết bị này đang tắt.</string>
+    <string name="brief_sleep_enable">Bật đọc giấc ngủ</string>
+    <string name="brief_steps_enable">Bật đọc bước chân</string>
+    <string name="brief_open_settings">Mở quyền Health Connect</string>
+    <string name="brief_sleep_label">Giấc ngủ</string>
+    <string name="brief_steps_label">Bước chân</string>
+
+    <string name="duration_hm">%1$d giờ %2$d phút</string>
+    <string name="duration_h">%1$d giờ</string>
+    <string name="duration_m">%1$d phút</string>
+
+    <!-- mới -->
+    <string name="brief_source_confirm">Đang dùng nguồn giấc ngủ %1$s vì nguồn này có dữ liệu mới nhất. LeNhịp không gộp hai nguồn.</string>
+    <string name="brief_source_confirm_button">Dùng nguồn này</string>
+    <string name="brief_local_note">Giấc ngủ và bước chân chỉ được tính trên máy này, không gửi lên máy chủ.</string>
+    <string name="brief_missing_help">Không có thiết bị đeo vẫn dùng được LeNhịp. Khi điện thoại hoặc ứng dụng sức khỏe ghi số liệu, bản tóm tắt sẽ hiện ở đây.</string>
+    <string name="brief_refresh">Đọc lại</string>
+    <string name="brief_loading">Đang đọc dữ liệu trên máy…</string>
+
+    <string name="availability_os_unsupported">Thiết bị này không có Health Connect.</string>
+    <string name="availability_profile_unsupported">LeNhịp cần chạy ở hồ sơ cá nhân, không phải hồ sơ công việc, để đọc Health Connect.</string>
+    <string name="availability_update_required">Health Connect cần được cài đặt hoặc cập nhật.</string>
+    <string name="availability_update_button">Mở cửa hàng ứng dụng</string>
+
+    <!-- mới: màn giải thích quyền -->
+    <string name="rationale_title">LeNhịp dùng dữ liệu sức khỏe thế nào</string>
+    <string name="rationale_body">LeNhịp chỉ đọc bước chân và giấc ngủ, khi bạn bật từng mục. Số liệu được tính trên máy này để hiện Bản tóm tắt buổi sáng, không gửi lên máy chủ, không dùng để chẩn đoán. Bạn tắt quyền bất cứ lúc nào trong Health Connect.</string>
+    <string name="rationale_close">Đã hiểu</string>
+</resources>

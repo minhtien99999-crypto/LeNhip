@@ -1,0 +1,52 @@
+# Dự án Xcode sinh bằng XcodeGen (https://github.com/yonaskolb/XcodeGen): `xcodegen generate` trong thư mục ios/, rồi mở
+# LeNhip.xcodeproj. Tệp .xcodeproj không đưa vào git. SRS V1.1 §04, V2.0 §03: SwiftUI, iOS 18 trở lên, tiếng Việt.
+name: LeNhip
+options:
+  bundleIdPrefix: vn.ledb
+  deploymentTarget:
+    iOS: "18.0"
+  developmentLanguage: vi
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+packages:
+  LeNhipCore:
+    path: LeNhipCore
+targets:
+  LeNhip:
+    type: application
+    platform: iOS
+    sources:
+      - path: LeNhip
+    dependencies:
+      - package: LeNhipCore
+      - sdk: HealthKit.framework
+    entitlements:
+      path: LeNhip/LeNhip.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
+    info:
+      path: LeNhip/Info.plist
+      properties:
+        CFBundleDisplayName: LeNhịp
+        CFBundleDevelopmentRegion: vi
+        CFBundleLocalizations: [vi]
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        # Chỉ quyền đọc; không xin ghi (không có NSHealthUpdateUsageDescription).
+        NSHealthShareUsageDescription: "LeNhịp đọc bước chân và giấc ngủ khi bạn bật từng mục, để hiện Bản tóm tắt buổi sáng. Số liệu được tính trên iPhone này, không gửi lên máy chủ."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: vn.ledb.lenhip
+        TARGETED_DEVICE_FAMILY: "1"
+schemes:
+  LeNhip:
+    build:
+      targets:
+        LeNhip: all
