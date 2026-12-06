@@ -1,0 +1,1031 @@
+{
+  "paths": {
+    "/v2/telemetry/status": {
+      "get": {
+        "operationId": "getTelemetryStatus",
+        "description": "Telemetry beta (SRS V1.1 mục 24–26, SRS V2.0 mục 13; LNH-D08, LNH-D12; LNH-T70): ứng dụng hỏi có được gửi sự kiện không. Lý do theo thứ tự cổng: cờ telemetry, đồng ý beta_telemetry, đã được ghi vào cohort. Không đồng ý thì ứng dụng vẫn dùng bình thường.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Trạng thái thu",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelemetryStatus"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v2/telemetry/events": {
+      "post": {
+        "operationId": "sendTelemetryEvents",
+        "description": "Telemetry beta (SRS V1.1 mục 24–26, SRS V2.0 mục 13; LNH-D08, LNH-D12; LNH-T70): một lô tối đa 100 sự kiện theo allowlist đóng; chống trùng theo event_id. Cổng: thành viên (404) → cờ telemetry (503) → đồng ý beta_telemetry (403 CONSENT_REQUIRED) → cohort (403 TELEMETRY_NOT_ENROLLED). Thời điểm ngoài [−7 ngày, +5 phút] trả 422 TELEMETRY_EVENT_TIME; hành trình chính ngoài năm tính năng chính trả 422 TELEMETRY_EVENT_INVALID; quá 1000 sự kiện mỗi ngày trả 429 TELEMETRY_QUOTA.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelemetryEventBatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Đã nhận",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelemetryAccepted"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v2/ops/telemetry/cohorts": {
+      "get": {
+        "operationId": "listTelemetryCohorts",
+        "description": "Cohort beta và dogfood của workspace (SRS V1.1 mục 24–26, SRS V2.0 mục 13; LNH-D08, LNH-D12; LNH-T71). Chỉ LEDB_OPERATOR.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cohort",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelemetryCohortList"
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createTelemetryCohort",
+        "description": "Tạo một cohort (SRS V1.1 mục 24–26, SRS V2.0 mục 13; LNH-D08, LNH-D12; LNH-T71): nhãn kỹ thuật (không tên người), nhóm INTERNAL (dogfood, tính riêng) hoặc EXTERNAL, analysis_zone IANA dùng để xác định Ngày 1. Trùng nhãn trả 409 TELEMETRY_COHORT_EXISTS. Chỉ LEDB_OPERATOR.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelemetryCohortCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Cohort mới",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelemetryCohort"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v2/ops/telemetry/cohorts/{cohort_id}/members": {
+      "post": {
+        "operationId": "enrollTelemetryMember",
+        "description": "Ghi một thành viên vào cohort với nền tảng chính (SRS V1.1 mục 24–26, SRS V2.0 mục 13; LNH-D08, LNH-D12; LNH-T71). Thời điểm ghi danh mở cửa sổ kích hoạt 72 giờ. Một người một cohort (409 TELEMETRY_ALREADY_ENROLLED). Ghi danh không thay đồng ý: người chưa đồng ý được đếm là thiếu telemetry. Chỉ LEDB_OPERATOR.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "name": "cohort_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^coh_[A-Za-z0-9-]{1,64}$"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelemetryEnrollment"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Đã ghi danh",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelemetryEnrolled"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v2/ops/telemetry/report": {
+      "get": {
+        "operationId": "getTelemetryReport",
+        "description": "Báo cáo KPI theo định nghĩa LNH-KPI-1 (SRS V1.1 mục 24–26, SRS V2.0 mục 13; LNH-D08, LNH-D12; LNH-T71; ca T16): mẫu số, opt-in và thiếu telemetry, kích hoạt trong 72 giờ, D7 và D28 trên người đã kích hoạt và đủ ngày, số chưa đủ ngày, khoảng tin cậy Wilson 95 %, theo cohort, nhóm và nền tảng; phiên không crash theo build. Chỉ số đếm; ô dưới min_cell người bị ẩn. Chỉ LEDB_OPERATOR.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Báo cáo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelemetryReport"
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "TelemetryStatus": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "collecting",
+          "reason",
+          "platform"
+        ],
+        "properties": {
+          "collecting": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "COLLECTING",
+              "MODULE_DISABLED",
+              "CONSENT_REQUIRED",
+              "NOT_ENROLLED"
+            ]
+          },
+          "platform": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "IOS",
+              "ANDROID",
+              "WEB",
+              null
+            ]
+          }
+        }
+      },
+      "TelemetryEventBatch": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "events"
+        ],
+        "properties": {
+          "events": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/TelemetryEvent"
+            }
+          }
+        },
+        "description": "Allowlist thuộc tính (LNH-T70, SRS V1.1 mục 24): không trường nào cho giá trị sức khỏe, nội dung, văn bản tự do, tên máy hay user agent."
+      },
+      "TelemetryEvent": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/TelemetryOnboarding"
+          },
+          {
+            "$ref": "#/components/schemas/TelemetryJourney"
+          },
+          {
+            "$ref": "#/components/schemas/TelemetrySession"
+          },
+          {
+            "$ref": "#/components/schemas/TelemetryErrorEvent"
+          }
+        ]
+      },
+      "TelemetryOnboarding": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_id",
+          "name",
+          "at",
+          "platform",
+          "build"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,64}$",
+            "description": "Mã ngẫu nhiên do thiết bị tạo, chống trùng khi gửi lại."
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Thời điểm trên thiết bị; máy chủ chỉ giữ tới phút."
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "IOS",
+              "ANDROID",
+              "WEB"
+            ]
+          },
+          "build": {
+            "type": "string",
+            "pattern": "^[0-9A-Za-z][0-9A-Za-z.+_-]{0,31}$"
+          },
+          "name": {
+            "const": "onboarding_completed"
+          }
+        }
+      },
+      "TelemetryJourney": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_id",
+          "name",
+          "at",
+          "platform",
+          "build",
+          "feature",
+          "outcome"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,64}$",
+            "description": "Mã ngẫu nhiên do thiết bị tạo, chống trùng khi gửi lại."
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Thời điểm trên thiết bị; máy chủ chỉ giữ tới phút."
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "IOS",
+              "ANDROID",
+              "WEB"
+            ]
+          },
+          "build": {
+            "type": "string",
+            "pattern": "^[0-9A-Za-z][0-9A-Za-z.+_-]{0,31}$"
+          },
+          "name": {
+            "const": "core_journey"
+          },
+          "feature": {
+            "type": "string",
+            "enum": [
+              "brief",
+              "calendar",
+              "home",
+              "health",
+              "inbox"
+            ]
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "COMPLETED",
+              "MISSING_DATA"
+            ],
+            "description": "MISSING_DATA chỉ cho health: màn thiếu dữ liệu và hướng dẫn nguồn (SRS V1.1 mục 26)."
+          }
+        },
+        "description": "Hành trình chính: xem Bản tóm tắt, xác nhận một kế hoạch lịch hay đèn, xem Sức khỏe, xử lý một mục Hộp tổng hợp. Mở app đơn lẻ không là hành trình chính."
+      },
+      "TelemetrySession": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_id",
+          "name",
+          "at",
+          "platform",
+          "build",
+          "outcome",
+          "duration_ms"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,64}$",
+            "description": "Mã ngẫu nhiên do thiết bị tạo, chống trùng khi gửi lại."
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Thời điểm trên thiết bị; máy chủ chỉ giữ tới phút."
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "IOS",
+              "ANDROID",
+              "WEB"
+            ]
+          },
+          "build": {
+            "type": "string",
+            "pattern": "^[0-9A-Za-z][0-9A-Za-z.+_-]{0,31}$"
+          },
+          "name": {
+            "const": "session_end"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "CLEAN",
+              "CRASH"
+            ]
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 86400000
+          }
+        }
+      },
+      "TelemetryErrorEvent": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_id",
+          "name",
+          "at",
+          "platform",
+          "build",
+          "feature",
+          "code"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,64}$",
+            "description": "Mã ngẫu nhiên do thiết bị tạo, chống trùng khi gửi lại."
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Thời điểm trên thiết bị; máy chủ chỉ giữ tới phút."
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "IOS",
+              "ANDROID",
+              "WEB"
+            ]
+          },
+          "build": {
+            "type": "string",
+            "pattern": "^[0-9A-Za-z][0-9A-Za-z.+_-]{0,31}$"
+          },
+          "name": {
+            "const": "error"
+          },
+          "feature": {
+            "type": "string",
+            "enum": [
+              "onboarding",
+              "brief",
+              "calendar",
+              "home",
+              "health",
+              "inbox",
+              "messages",
+              "settings"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{1,47}$",
+            "description": "Mã lỗi máy (như mã trong Error.code), không thông điệp."
+          }
+        }
+      },
+      "TelemetryAccepted": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "accepted",
+          "duplicates"
+        ],
+        "properties": {
+          "accepted": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "duplicates": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "TelemetryCohortCreate": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "group",
+          "analysis_zone"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,39}$",
+            "description": "Nhãn kỹ thuật, ví dụ beta-2027-01; không tên người."
+          },
+          "group": {
+            "type": "string",
+            "enum": [
+              "INTERNAL",
+              "EXTERNAL"
+            ]
+          },
+          "analysis_zone": {
+            "type": "string",
+            "format": "iana-zone"
+          }
+        }
+      },
+      "TelemetryCohort": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cohort_id",
+          "label",
+          "group",
+          "analysis_zone",
+          "created_at",
+          "enrolled"
+        ],
+        "properties": {
+          "cohort_id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string",
+            "enum": [
+              "INTERNAL",
+              "EXTERNAL"
+            ]
+          },
+          "analysis_zone": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "enrolled": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "TelemetryCohortList": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TelemetryCohort"
+            }
+          }
+        }
+      },
+      "TelemetryEnrollment": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "user_id",
+          "platform"
+        ],
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,128}$"
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "IOS",
+              "ANDROID",
+              "WEB"
+            ]
+          }
+        }
+      },
+      "TelemetryEnrolled": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cohort_id",
+          "platform",
+          "enrolled_at"
+        ],
+        "properties": {
+          "cohort_id": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "IOS",
+              "ANDROID",
+              "WEB"
+            ]
+          },
+          "enrolled_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "TelemetryKpi": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "eligible",
+          "retained",
+          "not_yet_aged",
+          "rate",
+          "ci95_low",
+          "ci95_high"
+        ],
+        "properties": {
+          "eligible": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Người đã kích hoạt và đã qua hết ngày N theo analysis_zone (mẫu số)."
+          },
+          "retained": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Trong số đó, người có hành trình chính đúng ngày N."
+          },
+          "not_yet_aged": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Người đã kích hoạt nhưng ngày N chưa qua hết: không tính vào mẫu số."
+          },
+          "rate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "ci95_low": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "ci95_high": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "TelemetryRow": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "platform",
+              "suppressed"
+            ],
+            "properties": {
+              "platform": {
+                "type": "string",
+                "enum": [
+                  "ALL",
+                  "IOS",
+                  "ANDROID",
+                  "WEB"
+                ]
+              },
+              "suppressed": {
+                "const": true
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "platform",
+              "suppressed",
+              "enrolled",
+              "telemetry_opted_in",
+              "telemetry_missing",
+              "activated",
+              "activation_pending",
+              "not_activated",
+              "health_missing_data_members",
+              "d7",
+              "d28"
+            ],
+            "properties": {
+              "platform": {
+                "type": "string",
+                "enum": [
+                  "ALL",
+                  "IOS",
+                  "ANDROID",
+                  "WEB"
+                ]
+              },
+              "suppressed": {
+                "const": false
+              },
+              "enrolled": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "telemetry_opted_in": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "telemetry_missing": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Đã ghi danh nhưng không có đồng ý beta_telemetry còn hiệu lực: không bị coi là đã dùng hay không dùng."
+              },
+              "activated": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "activation_pending": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Chưa kích hoạt, còn trong cửa sổ 72 giờ."
+              },
+              "not_activated": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "health_missing_data_members": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "d7": {
+                "$ref": "#/components/schemas/TelemetryKpi"
+              },
+              "d28": {
+                "$ref": "#/components/schemas/TelemetryKpi"
+              }
+            }
+          }
+        ]
+      },
+      "TelemetryStability": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "group",
+              "platform",
+              "build",
+              "suppressed"
+            ],
+            "properties": {
+              "group": {
+                "type": "string",
+                "enum": [
+                  "INTERNAL",
+                  "EXTERNAL"
+                ]
+              },
+              "platform": {
+                "type": "string",
+                "enum": [
+                  "IOS",
+                  "ANDROID",
+                  "WEB"
+                ]
+              },
+              "build": {
+                "type": "string"
+              },
+              "suppressed": {
+                "const": true
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "group",
+              "platform",
+              "build",
+              "suppressed",
+              "sessions",
+              "crashed",
+              "crash_free_rate",
+              "errors",
+              "error_codes"
+            ],
+            "properties": {
+              "group": {
+                "type": "string",
+                "enum": [
+                  "INTERNAL",
+                  "EXTERNAL"
+                ]
+              },
+              "platform": {
+                "type": "string",
+                "enum": [
+                  "IOS",
+                  "ANDROID",
+                  "WEB"
+                ]
+              },
+              "build": {
+                "type": "string"
+              },
+              "suppressed": {
+                "const": false
+              },
+              "sessions": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "crashed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "crash_free_rate": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              },
+              "errors": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "error_codes": {
+                "type": "array",
+                "maxItems": 10,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "code",
+                    "count"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "TelemetryReport": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "generated_at",
+          "definitions_version",
+          "min_cell",
+          "cohorts",
+          "groups",
+          "stability"
+        ],
+        "properties": {
+          "generated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "definitions_version": {
+            "const": "LNH-KPI-1"
+          },
+          "min_cell": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cohorts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "cohort_id",
+                "label",
+                "group",
+                "analysis_zone",
+                "rows"
+              ],
+              "properties": {
+                "cohort_id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "group": {
+                  "type": "string",
+                  "enum": [
+                    "INTERNAL",
+                    "EXTERNAL"
+                  ]
+                },
+                "analysis_zone": {
+                  "type": "string"
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TelemetryRow"
+                  }
+                }
+              }
+            }
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "group",
+                "rows"
+              ],
+              "properties": {
+                "group": {
+                  "type": "string",
+                  "enum": [
+                    "INTERNAL",
+                    "EXTERNAL"
+                  ]
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TelemetryRow"
+                  }
+                }
+              }
+            }
+          },
+          "stability": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TelemetryStability"
+            }
+          }
+        }
+      }
+    }
+  }
+}

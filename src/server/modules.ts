@@ -172,6 +172,8 @@ import { homehub } from "./homehub.ts";
 import { measurements } from "./measurements.ts";
 // ── V1.0.1 cổng mô phỏng Le‑ORION: dòng import đặt ngay dưới dòng này ──
 import { sim } from "./sim.ts";
+// ── V1.0.1 telemetry beta và cohort D7/D28: dòng import đặt ngay dưới dòng này ──
+import { telemetry } from "./telemetry.ts";
 
 /** Thứ tự trong mảng là thứ tự so khớp route (route lõi luôn trước) và thứ tự gọi hook. */
 export const MODULES: ServerModule[] = [
@@ -188,4 +190,6 @@ export const MODULES: ServerModule[] = [
   measurements,
   // ── V1.0.1 cổng mô phỏng Le‑ORION: một dòng đặt ngay dưới dòng này ──
   sim,
+  // ── V1.0.1 telemetry beta và cohort D7/D28: một dòng đặt ngay dưới dòng này ──
+  telemetry,
 ];

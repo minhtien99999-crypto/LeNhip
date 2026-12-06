@@ -36,6 +36,7 @@ sẵn. Năm phong cách Quỹ đạo, Không gian đêm, Nhịp an, Dòng thời
 | Le‑NodeHome và HaaS (G1‑E/Home, cờ `home_hub`) | Đăng ký gói và vòng đời REQUESTED → SURVEYED → ACCEPTED → INSTALLED → ACTIVE, SUSPENDED, TERMINATED, RETURNED; sự kiện tối thiểu từ hub, chống trùng, sự kiện trễ (X05); đổi hub chặn binding cũ (X07); quyền xem tạm thời cho LeLS. | Hub, camera, danh tính hub và việc hiện trường của LeLS là **giả lập**; không có hình, video hay xem clip từ xa. Giá thử chỉ là giả định. |
 | Le‑NodeHealth phép đo (G1‑P, cờ `measurements`) | Phép đo huyết áp theo hợp đồng N20‑MEAS; gán người đo theo xác nhận; mơ hồ thì cách ly (X08); chống trùng hai kênh; chia sẻ có hạn và thu hồi (X09); nhật ký và xu hướng; bộ phân tích Bluetooth 0x2A35. | Adapter và máy đo là **giả lập**; chưa tích hợp OMRON hay Withings; không chẩn đoán, không cảnh báo y tế. Dữ liệu thật cần CLO và chuyên gia y tế duyệt. |
 | Cổng mô phỏng Le‑ORION (cờ `sim`) | `/v2/sim/runs` chỉ cho danh tính lab; biên nhận SIMULATED; biên nhận lab bị từ chối ở đích khác (X10). | Robot thật thuộc đề án riêng của LeHR (G3). |
+| Telemetry beta và cohort D7/D28 (§13, cờ `telemetry`) | `/v2/telemetry/status`, `/v2/telemetry/events`: bốn sự kiện theo allowlist, chỉ khi có đồng ý `beta_telemetry` và đã ghi danh cohort; vận hành viên tạo cohort INTERNAL/EXTERNAL, ghi danh và xem báo cáo kích hoạt, D7, D28 có mẫu số, khoảng tin cậy, ẩn nhóm nhỏ (`/v2/ops/telemetry/*`). | Chưa app nào gửi sự kiện (LNH-D27); chưa xuất OpenTelemetry hay cảnh báo (LNH-D08); lưu giữ chờ CLO (LNH-Q22). |
 
 Đối chiếu đầy đủ từng mục của V2.0, các ca X01–X12 và câu hỏi cần quyết: `docs/RA_SOAT_LENHIP_V2_0.md`.
 
@@ -87,7 +88,7 @@ npm ci
 npm run dev        # http://127.0.0.1:8787 — issuer phát triển, ba tài khoản thử, lịch và đèn giả lập
 ```
 
-- Bản chạy thử chỉ nghe trên localhost và bật sẵn tám cờ opt-in: `messaging`, `social`, `trackers` của 1.0.0 và `inbox`, `sync`, `home_hub`, `measurements`, `sim` của 1.0.1. Ngoài chế độ dev các cờ này tắt cho tới khi vận hành viên bật bằng `POST /v1/ops/flags`.
+- Bản chạy thử chỉ nghe trên localhost và bật sẵn chín cờ opt-in: `messaging`, `social`, `trackers` của 1.0.0 và `inbox`, `sync`, `home_hub`, `measurements`, `sim`, `telemetry` của 1.0.1. Ngoài chế độ dev các cờ này tắt cho tới khi vận hành viên bật bằng `POST /v1/ops/flags`.
 - Lần đầu mở có *Thông báo đầu tiên* với bốn mục đích, mặc định để trống. Tin nhắn hỏi đồng ý riêng khi mở lần đầu.
 - Nút avatar đổi giữa các tài khoản thử: Thử nghiệm A, Thử nghiệm B, Vận hành LeDB. Để thử nhắn tin, mở hai trình duyệt (hoặc một cửa sổ ẩn danh) với hai tài khoản.
 - Ngôn ngữ chọn ở *Cá nhân hóa*; mặc định theo trình duyệt, không khớp ngôn ngữ nào thì dùng tiếng Anh.

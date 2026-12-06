@@ -48,7 +48,7 @@ LNH-F30, quyết định từ LNH-T60, câu hỏi từ LNH-Q16, việc từ LNH-
 | 10 Hạ tầng | — | — | BOM, FAT, GPU (LNH-D24) |
 | 11 Dữ liệu, khôi phục | Sổ thu hồi, khôi phục 5 bước, xóa và xuất | Hook riêng tư và thu hồi cho mô-đun mới; dọn theo hạn | Ma trận lưu giữ G0 (LNH-Q20) |
 | 12 API mở rộng | Hợp đồng V1.1 | Route `/v2` đề xuất của §12 trong mảnh OpenAPI theo mô-đun | Pin OpenAPI V2 (LNH-Q17) |
-| 13 Đo lường | Số đo KPI tối thiểu | — | Telemetry, cohort, D7/D28 |
+| 13 Đo lường | Số đo KPI tối thiểu | Telemetry opt-in theo allowlist, cohort INTERNAL/EXTERNAL, kích hoạt 72 giờ, D7/D28 có mẫu số, ẩn nhóm nhỏ (LNH-T70, LNH-T71); cờ `telemetry` | Ứng dụng gửi sự kiện, OpenTelemetry, cảnh báo (LNH-D27, LNH-D08); lưu giữ (LNH-Q22) |
 | 14 Ca X01–X12 | — | Kiểm thử tham chiếu cho X01–X10 và một phần X11, X12 (mục 6) | Chạy trên đích |
 | 15 Lộ trình, ngân sách | — | — | Quyết định của CEO LeDB |
 
@@ -66,6 +66,8 @@ LNH-F30, quyết định từ LNH-T60, câu hỏi từ LNH-Q16, việc từ LNH-
 | LNH-T67 | Le‑NodeHealth: phép đo chỉ vào qua adapter được duyệt; gán người đo theo xác nhận của chính người đó; mơ hồ thì cách ly, không suy đoán (X08); grant chia sẻ có mục đích, phạm vi, hạn, thu hồi, và grant cũ không mở dữ liệu mới (X09). Chỉ hiển thị nhật ký và xu hướng; không chẩn đoán, không cảnh báo y tế tự động. |
 | LNH-T68 | Cổng mô phỏng: chỉ danh tính lab gọi được; biên nhận luôn SIMULATED và không nâng mức xác minh của sự kiện vật lý; biên nhận lab bị từ chối ở mọi đích ngoài lab (X10). |
 | LNH-T69 | Năm phong cách Quỹ đạo, Không gian đêm, Nhịp an, Dòng thời gian, Titanium là cấu hình hiển thị (§03): mọi màn hình mới dùng token của theme và cùng hợp đồng quyền, trạng thái. |
+| LNH-T70 | Telemetry beta (§13, V1.1 §24, §26, LNH-D12): chỉ thu khi cờ `telemetry` bật, đồng ý `beta_telemetry` còn hiệu lực và người đó đã được vận hành viên ghi vào một cohort. Bốn sự kiện theo allowlist đóng (`onboarding_completed`, `core_journey`, `session_end`, `error`), mỗi sự kiện chỉ có tính năng, kết quả, mã lỗi, thời lượng, nền tảng, build, thời điểm tới phút; không giá trị sức khỏe, nội dung, văn bản tự do, tên máy hay user agent. Sự kiện gắn với bí danh ngẫu nhiên, không với mã người dùng. Rút đồng ý xóa sự kiện đã nhận, giữ ghi danh để người đó được đếm là thiếu telemetry; restore không làm sự kiện sống lại. |
+| LNH-T71 | Đo cohort theo định nghĩa `LNH-KPI-1` (V1.1 §26, V2.0 §13, ca T16): kích hoạt = xong onboarding và ít nhất một hành trình chính (Bản tóm tắt, lịch, đèn, Sức khỏe kể cả màn thiếu dữ liệu, Hộp tổng hợp) trong 72 giờ từ ghi danh; Ngày 1 là ngày kích hoạt theo `analysis_zone` của cohort; D7, D28 = có hành trình chính đúng ngày 7, 28, chỉ trên người đã kích hoạt và đã qua hết ngày đó. Báo cáo chỉ có số đếm: ghi danh, opt-in, thiếu telemetry, chưa đủ ngày, tỷ lệ và khoảng tin cậy Wilson 95 %, theo cohort, nhóm INTERNAL/EXTERNAL và nền tảng; ô dưới 5 người bị ẩn, kèm ẩn bù. |
 
 ## 5. Câu hỏi cần quyết
 
@@ -77,6 +79,7 @@ LNH-F30, quyết định từ LNH-T60, câu hỏi từ LNH-Q16, việc từ LNH-
 | LNH-Q19 | Vai LeLS trong IAM của LeNhip (khảo sát, lắp, vận hành hub) là vai riêng hay vai vận hành hiện có? Ai cấp? | CEO LeDB, LeLS |
 | LNH-Q20 | Ma trận lưu giữ cho mục Hộp tổng hợp, sự kiện Home, phép đo, bản nháp, phiên (V2.0 §11 nói là quyết định G0). | CLO |
 | LNH-Q21 | Được lưu phép đo huyết áp ở máy chủ trong pilot G1‑P không, với mục đích và thông điệp nào? | CLO, chuyên gia y tế |
+| LNH-Q22 | Telemetry beta: giữ sự kiện thô 120 ngày từ lúc nhận (giả định của bản tham chiếu), xóa sự kiện khi rút đồng ý, ngưỡng ẩn nhóm nhỏ 5 người, và hành trình nào là «hành trình chính» cho D7/D28. | CLO, Product Owner |
 
 ## 6. Ca kiểm thử X01–X12
 
@@ -107,6 +110,7 @@ Mọi ca đều **chưa chạy trên đích**. Cột «Kiểm thử tham chiếu
 | LNH-D24 | Hạ tầng hai LeLe theo §10: BOM, FAT, đo TTFT và tốc độ sinh, phương án một GPU. |
 | LNH-D25 | Adapter phép đo được duyệt (OMRON HEM‑7361T hoặc Withings) sau thử lab, hồ sơ lưu hành và quyền API. |
 | LNH-D26 | Pin OpenAPI và schema V2, đưa ca X01–X12 vào biên bản thử trên đích. |
+| LNH-D27 | Ứng dụng iOS/Android (và web nếu được tính) gửi sự kiện telemetry theo `TelemetryEventBatch`, hàng đợi ngoại tuyến có hạn, chỉ khi `/v2/telemetry/status` trả `collecting`; script baseline 7 ngày, CSAT; xuất số đo sang OpenTelemetry và cảnh báo theo LNH-D08. |
 
 ## 8. Chỗ lệch đã biết của bản 1.0.1
 
@@ -117,4 +121,5 @@ Mọi ca đều **chưa chạy trên đích**. Cột «Kiểm thử tham chiếu
 | Vận hành LeLS của Le‑NodeHome dùng vai `SITE_OPERATOR` có sẵn. | Lõi chưa có vai riêng của LeLS (LNH-Q19). Người vận hành không làm bước nào trên đăng ký của chính mình. |
 | Bản cách ly phép đo giữ giá trị tối đa 30 ngày rồi hết hạn và xóa giá trị; chỉ ứng viên thấy siêu dữ liệu. | V2.0 chưa có ma trận lưu giữ (LNH-Q20); con số 30 ngày là giả định của bản tham chiếu. |
 | Phép đo huyết áp lưu ở máy chủ khi cờ `measurements`, đồng ý và quyền đều bật. | Ngoại lệ duy nhất cho LNH-T52, chỉ với dữ liệu tổng hợp; dữ liệu thật chờ LNH-Q21. |
+| Telemetry beta chỉ có phía máy chủ; chưa ứng dụng nào gửi sự kiện, nên báo cáo D7/D28 trống cho tới khi có app. | Ứng dụng iOS/Android chưa có (LNH-D01, LNH-D02); phần gửi sự kiện là LNH-D27. Ghi danh cohort qua API của vận hành viên, chưa có màn hình. |
 | Bản dịch các phần mới của 1.0.1 (11 ngôn ngữ ngoài tiếng Việt và tiếng Anh) là bản dịch máy. | Điểm cần người bản ngữ rà soát: `docs/BAN_DICH_V1_0_0.md` mục «Phần mới của 1.0.1». |

@@ -43,7 +43,7 @@ const LAMPS = [
 ];
 export const PURPOSES = ["calendar_link", "home_control", "beta_telemetry", "messaging", "social_post", "inbox_mail", "home_hub", "measurements"];
 /** Bản trình diễn bật mọi cờ (máy chủ thật: ba cờ của 1.0.0 và năm cờ của 1.0.1 tắt khi chưa đặt rõ). */
-const MODULES = { calendar: true, home: true, robot: true, lele: true, messaging: true, social: true, trackers: true, inbox: true, sync: true, home_hub: true, measurements: true, sim: true };
+const MODULES = { calendar: true, home: true, robot: true, lele: true, messaging: true, social: true, trackers: true, inbox: true, sync: true, home_hub: true, measurements: true, sim: true, telemetry: true };
 const KIND_RULE = {
   "calendar.block": { scope: "calendar.block", purpose: "calendar_link", module: "calendar" },
   "device.set_power": { scope: "home.control", purpose: "home_control", module: "home" },

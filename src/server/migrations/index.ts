@@ -12,6 +12,7 @@
 //   0008  Le‑NodeHome và HaaS (N20‑HOME, N20‑HAAS)                        dành cho track home
 //   0009  Le‑NodeHealth phép đo (N20‑MEAS)                                dành cho track measurements
 //   0010  cổng mô phỏng Le‑ORION (N20‑SIM)                                dành cho track sim
+//   0011  telemetry beta opt-in và cohort D7/D28 (LNH-D08, LNH-D12)        dành cho track telemetry
 // Từ 0006, mỗi migration chỉ được dựa vào lược đồ tới hết 0005, không dựa vào nhau.
 // 0003 và 0004 chỉ được dựa vào lược đồ tới hết 0002, không dựa vào nhau: một sổ có thể đã chạy số này trước số kia.
 // Số từ 0005 trở đi: thêm mốc mới ở cuối khi cần.
@@ -31,6 +32,8 @@ import { m0008 } from "./0008_home.ts";
 import { m0009 } from "./0009_measurements.ts";
 // ── 0010 sim: dòng import đặt ngay dưới dòng này ──
 import { m0010 } from "./0010_sim.ts";
+// ── 0011 telemetry: dòng import đặt ngay dưới dòng này ──
+import { m0011 } from "./0011_telemetry.ts";
 
 export const LATER_MIGRATIONS: Migration[] = [
   m0002,
@@ -48,4 +51,6 @@ export const LATER_MIGRATIONS: Migration[] = [
   m0009,
   // ── 0010 sim: một dòng `m0010,` đặt ngay dưới dòng này ──
   m0010,
+  // ── 0011 telemetry: một dòng `m0011,` đặt ngay dưới dòng này ──
+  m0011,
 ];
