@@ -1,0 +1,37 @@
+/* Chữ giao diện của app iOS, tiếng Việt là bản gốc (beta chỉ tiếng Việt, SRS V2.0 §01). Câu lấy từ catalog web
+   web/shared/i18n-vi-brief.js khi có câu tương ứng; câu đánh dấu «mới» cần người viết nội dung duyệt. Giữ khóa trùng với
+   android/app/src/main/res/values/strings.xml. */
+"brand" = "LeNhịp";
+"brief_title" = "Sáng nay của bạn";
+/* mới */
+"brief_date %@ %@" = "Ngày %1$@ · múi %2$@";
+
+"brief_sleep %@" = "Đêm qua ngủ %@";
+"brief_sleep_missing" = "Chưa có số liệu giấc ngủ cho đêm qua.";
+"brief_steps %@" = "Hôm qua đi %@ bước";
+"brief_steps_missing" = "Chưa có số liệu bước chân của hôm qua.";
+"brief_unavailable" = "Nguồn sức khỏe trên thiết bị chưa sẵn sàng.";
+
+/* mới: tách theo từng mục vì quyền xin riêng từng mục (SRS V2.0 §03) */
+"brief_sleep_off" = "Giấc ngủ chưa được bật đọc trên thiết bị này.";
+"brief_steps_off" = "Bước chân chưa được bật đọc trên thiết bị này.";
+"brief_sleep_enable" = "Bật đọc giấc ngủ";
+"brief_steps_enable" = "Bật đọc bước chân";
+"brief_sleep_disable" = "Tắt đọc giấc ngủ";
+"brief_steps_disable" = "Tắt đọc bước chân";
+"brief_sleep_label" = "Giấc ngủ";
+"brief_steps_label" = "Bước chân";
+
+"duration_hm %lld %lld" = "%1$lld giờ %2$lld phút";
+"duration_h %lld" = "%lld giờ";
+"duration_m %lld" = "%lld phút";
+
+/* mới */
+"brief_source_confirm %@" = "Đang dùng nguồn giấc ngủ %@ vì nguồn này có dữ liệu mới nhất. LeNhịp không gộp hai nguồn.";
+"brief_source_confirm_button" = "Dùng nguồn này";
+"brief_local_note" = "Giấc ngủ và bước chân chỉ được tính trên máy này, không gửi lên máy chủ.";
+/* mới: iOS không cho biết bạn đã từ chối quyền hay chưa có số liệu (SRS V2.0 §03, hiển thị trung tính) */
+"brief_missing_help" = "Không có thiết bị đeo vẫn dùng được LeNhịp. Nếu số liệu không hiện, hãy kiểm tra quyền đọc của LeNhịp trong ứng dụng Sức khỏe.";
+"brief_refresh" = "Đọc lại";
+"brief_loading" = "Đang đọc dữ liệu trên máy…";
+"availability_os_unsupported" = "Thiết bị này không có dữ liệu Sức khỏe.";
